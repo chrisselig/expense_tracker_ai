@@ -1,9 +1,12 @@
 'use client';
 
+import { useState } from 'react';
+import { Share2 } from 'lucide-react';
 import { Expense } from '../lib/types';
 import { SummaryCards } from './SummaryCards';
 import { Charts } from './Charts';
 import { ExpenseList } from './ExpenseList';
+import { ExportHub } from './ExportHub';
 import type { ExpenseFormData } from '../lib/types';
 
 interface DashboardProps {
@@ -14,6 +17,8 @@ interface DashboardProps {
 }
 
 export function Dashboard({ expenses, isLoaded, onUpdate, onDelete }: DashboardProps) {
+  const [hubOpen, setHubOpen] = useState(false);
+
   if (!isLoaded) {
     return (
       <div className="flex items-center justify-center min-h-[50vh]">
@@ -27,16 +32,33 @@ export function Dashboard({ expenses, isLoaded, onUpdate, onDelete }: DashboardP
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-xl font-bold text-gray-900">Dashboard</h1>
-        <p className="text-sm text-gray-400 mt-0.5">Track and manage your personal expenses</p>
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-xl font-bold text-gray-900">Dashboard</h1>
+          <p className="text-sm text-gray-400 mt-0.5">Track and manage your personal expenses</p>
+        </div>
+        <button
+          onClick={() => setHubOpen(true)}
+          className="flex items-center gap-1.5 px-3.5 py-2 bg-gradient-to-r from-indigo-600 to-violet-600 text-white rounded-lg text-sm font-medium hover:opacity-90 transition shadow-sm"
+        >
+          <Share2 size={14} />
+          Export & Sync
+        </button>
       </div>
+
       <SummaryCards expenses={expenses} />
       <Charts expenses={expenses} />
+
       <div>
         <h2 className="text-sm font-semibold text-gray-700 mb-3">All Expenses</h2>
         <ExpenseList expenses={expenses} onUpdate={onUpdate} onDelete={onDelete} />
       </div>
+
+      <ExportHub
+        isOpen={hubOpen}
+        onClose={() => setHubOpen(false)}
+        expenses={expenses}
+      />
     </div>
   );
 }
