@@ -1,6 +1,8 @@
 'use client';
 
+import { Download } from 'lucide-react';
 import { Expense } from '../lib/types';
+import { exportToCSV } from '../lib/utils';
 import { SummaryCards } from './SummaryCards';
 import { Charts } from './Charts';
 import { ExpenseList } from './ExpenseList';
@@ -27,9 +29,19 @@ export function Dashboard({ expenses, isLoaded, onUpdate, onDelete }: DashboardP
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-xl font-bold text-gray-900">Dashboard</h1>
-        <p className="text-sm text-gray-400 mt-0.5">Track and manage your personal expenses</p>
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-xl font-bold text-gray-900">Dashboard</h1>
+          <p className="text-sm text-gray-400 mt-0.5">Track and manage your personal expenses</p>
+        </div>
+        <button
+          onClick={() => exportToCSV(expenses)}
+          disabled={expenses.length === 0}
+          className="flex items-center gap-1.5 px-3.5 py-2 border border-gray-200 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 transition disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          <Download size={15} />
+          Export Data
+        </button>
       </div>
       <SummaryCards expenses={expenses} />
       <Charts expenses={expenses} />
